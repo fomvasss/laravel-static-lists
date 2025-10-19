@@ -5,7 +5,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/fomvasss/laravel-static-lists.svg?style=for-the-badge)](https://packagist.org/packages/fomvasss/laravel-static-lists)
 [![Total Downloads](https://img.shields.io/packagist/dt/fomvasss/laravel-static-lists.svg?style=for-the-badge)](https://packagist.org/packages/fomvasss/laravel-static-lists)
 
-Laravel bridge for `fomvasss/laravel-static-lists`.
+Laravel bridge for `fomvasss/static-lists`.
 
 Deterministic list builder for arrays/iterables for Laravel.
 
