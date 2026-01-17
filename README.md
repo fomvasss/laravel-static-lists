@@ -27,10 +27,18 @@ class Order extends Model {
             'only' => ['paid','new'], 'sort' => 'priority'
         ]);
     }
+    
+    // Multiple fields as array
+    public static function multipleFields(): array
+    {
+        return static::staticListBuild(static::$records, ['name', 'email'], 'id');
+        // Returns: [1 => ['name' => 'John', 'email' => 'john@example.com'], ...]
+    }
 }
 
 // Or collection
 collect($records)->listBuild('label', 'value', ['except' => ['done']]);
+collect($records)->listBuild(['name', 'status'], 'id'); // Multiple fields
 ```
 
 ### Usage examles
@@ -51,7 +59,7 @@ class Order extends Model
         ['value' => 'done',    'label' => 'Завершено DUP', 'priority' => 40], // дубль для прикладу unique
     ];
     
-    public static function statusesList(string $columnKey = null, string $indexKey = null, array $options = []): array
+    public static function statusesList(string|array $columnKey = null, string $indexKey = null, array $options = []): array
     {
         return self::staticListBuild(self::$statusRecords, $columnKey, $indexKey, $options);
     }
@@ -218,7 +226,44 @@ class Order extends Model
         // ['Оплачено','Відправлено','Завершено','Завершено DUP']
     }
 
-    // 12) Витягнути значення одного поля як список ID (наприклад для select)
+    // 12) Витягнути кілька полів як масив (columnKey як масив)
+    public static function multipleFields(): array
+    {
+        return static::staticListBuild(
+            static::$statusRecords,
+            columnKey: ['value', 'label'], // масив ключів замість одного рядка
+            indexKey: 'value'
+        );
+        // ['new'=>['value'=>'new','label'=>'Новий'], 'paid'=>['value'=>'paid','label'=>'Оплачено'], ...]
+    }
+
+    // 13) Масив полів без індексування
+    public static function multipleFieldsNoIndex(): array
+    {
+        return static::staticListBuild(
+            static::$statusRecords,
+            columnKey: ['label', 'priority'] // кілька полів
+        );
+        // [['label'=>'Новий','priority'=>30], ['label'=>'Оплачено','priority'=>10], ...]
+    }
+
+    // 14) Комбінування масиву полів з фільтрами та сортуванням
+    public static function multipleFieldsWithOptions(): array
+    {
+        return static::staticListBuild(
+            static::$statusRecords,
+            columnKey: ['value', 'label', 'priority'],
+            indexKey: 'value',
+            options: [
+                'except' => ['done'],
+                'sort'   => 'priority',
+                'order'  => 'asc'
+            ]
+        );
+        // ['paid'=>['value'=>'paid','label'=>'Оплачено','priority'=>10], 'shipped'=>[...], 'new'=>[...]]
+    }
+
+    // 15) Витягнути значення одного поля як список ID (наприклад для select)
     public static function valuesOnly(): array
     {
         return static::staticListBuild(

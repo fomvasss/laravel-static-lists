@@ -11,7 +11,7 @@ final class CollectionMacros
     {
         if (!Collection::hasMacro('listBuild')) {
             Collection::macro('listBuild', function (
-                ?string $columnKey = null,
+                string|array|null $columnKey = null,
                 ?string $indexKey = null,
                 array $options = []
             ) {
